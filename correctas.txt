@@ -1,0 +1,194 @@
+======================================================================
+RESPUESTAS CORRECTAS DE LAS MISIONES DE PYQUEST (MISIONES 1 A 9)
+======================================================================
+
+A continuación se presentan los códigos de Python correctos que aprueban
+todos los objetivos de validación del simulador para cada misión.
+
+----------------------------------------------------------------------
+Misión 1: Configurar Sistemas de Vuelo
+----------------------------------------------------------------------
+nombre_nave = "PyQuest-1"
+energia = 100
+motores_listos = True
+print("Sistemas en línea")
+
+----------------------------------------------------------------------
+Misión 2: Transmitir Mensaje a Control
+----------------------------------------------------------------------
+nombre_nave = "PyQuest-1"
+energia = 100
+motores_listos = True
+
+# OBJETIVO 1: Construye mensaje_corto usando concatenación (+)
+mensaje_corto = "Nave: " + nombre_nave + " | Energía: " + str(energia) + "%"
+
+# OBJETIVO 2: Construye mensaje_formal usando un f-string
+mensaje_formal = f"TRANSMISIÓN OFICIAL — Nave: {nombre_nave} | Energía: {energia}% | Motores: {motores_listos}"
+
+# OBJETIVO 3: Imprime ambos mensajes
+print(mensaje_corto)
+print(mensaje_formal)
+
+----------------------------------------------------------------------
+Misión 3: Calibrar los Propulsores
+----------------------------------------------------------------------
+combustible_total = 500
+combustible_usado = 120
+distancia = 1500
+velocidad = 250
+
+# OBJETIVO 1: Calcula el combustible que queda
+combustible_restante = combustible_total - combustible_usado
+
+# OBJETIVO 2: Calcula el tiempo de viaje
+tiempo_viaje = distancia / velocidad
+
+# OBJETIVO 3: Calcula el nivel de empuje como porcentaje
+nivel_empuje = round((combustible_restante / combustible_total) * 100)
+
+# OBJETIVO 4: Imprime el reporte
+print(f"--- REPORTE DE CALIBRACIÓN ---")
+print(f"Combustible restante: {combustible_restante} unidades")
+print(f"Tiempo de viaje: {tiempo_viaje} horas")
+print(f"Nivel de empuje: {nivel_empuje}%")
+
+----------------------------------------------------------------------
+Misión 4: Evasión Inteligente de Asteroides
+----------------------------------------------------------------------
+# La variable 'distancia_asteroide' representa el reporte del sensor.
+distancia_asteroide = 45 
+
+# Escribe tu lógica condicional (if, elif, else)
+if distancia_asteroide < 50:
+    maniobra = "GIRAR_IZQUIERDA"
+elif distancia_asteroide <= 100:
+    maniobra = "REDUCIR_VELOCIDAD"
+else:
+    maniobra = "MANTENER_CURSO"
+
+----------------------------------------------------------------------
+Misión 5: Monitoreo de Energía en Tiempo Real
+----------------------------------------------------------------------
+energia = 100
+consumo_por_turno = 15
+turno = 1
+
+# Bucle while
+while energia >= consumo_por_turno:
+    energia -= consumo_por_turno
+    print(f"Turno {turno}: Energía restante -> {energia}")
+    turno += 1
+
+# Después del bucle, imprime el mensaje final:
+print(f"Sistema de soporte vital apagado. Turnos activos: {turno - 1} | Energía residual: {energia}")
+
+----------------------------------------------------------------------
+Misión 6: Escanear Sectores Galácticos
+----------------------------------------------------------------------
+# OBJETIVO 1: Define la lista de sectores detectados (mínimo 5, 2 peligrosos)
+sectores = ["libre", "peligroso", "libre", "peligroso", "libre"]
+
+# OBJETIVO 2: Inicializá el contador
+sectores_peligrosos = 0
+
+# OBJETIVO 3: Usa un bucle for para escanear cada sector
+for sector in sectores:
+    print(f"Escaneando sector: {sector}")
+    if sector == "peligroso":
+        sectores_peligrosos += 1
+
+# OBJETIVO 4: Emití el reporte final
+print(f"--- ESCANEO COMPLETO ---")
+print(f"Sectores peligrosos detectados: {sectores_peligrosos}")
+if sectores_peligrosos > 0:
+    print("ALERTA: Modificar ruta de navegacion.")
+else:
+    print("Ruta despejada. Continuar curso.")
+
+----------------------------------------------------------------------
+Misión 7: Diseñar el Protocolo de Maniobra
+----------------------------------------------------------------------
+# OBJETIVOS 1 y 2: Define la función calcular_maniobra
+def calcular_maniobra(distancia):
+    if distancia < 50:
+        return "GIRAR_IZQUIERDA"
+    elif distancia <= 100:
+        return "REDUCIR_VELOCIDAD"
+    else:
+        return "MANTENER_CURSO"
+
+# OBJETIVOS 3, 4 y 5: Probá la función con 3 casos distintos
+maniobra_cercana = calcular_maniobra(30)
+maniobra_media   = calcular_maniobra(75)
+maniobra_lejana  = calcular_maniobra(150)
+
+print(f"Distancia  30m → {maniobra_cercana}")
+print(f"Distancia  75m → {maniobra_media}")
+print(f"Distancia 150m → {maniobra_lejana}")
+
+----------------------------------------------------------------------
+Misión 8: Gestionar la Tripulación Espacial
+----------------------------------------------------------------------
+tripulacion = ["Rodriguez", "Chen", "Patel", "Nakamura"]
+print(f"Tripulacion inicial ({len(tripulacion)} miembros): {tripulacion}")
+
+# OBJETIVO 1: Evacuación
+tripulacion.remove("Rodriguez")
+tripulacion.remove("Chen")
+
+# OBJETIVO 2: Embarque
+tripulacion.append("Kim")
+tripulacion.append("Okonkwo")
+tripulacion.append("Alvarez")
+
+# OBJETIVO 3: Calculá el total actual con len()
+total_tripulacion = len(tripulacion)
+
+# OBJETIVO 4: Imprimí el reporte de intercambio
+print(f"\n--- REPORTE DE INTERCAMBIO ---")
+print(f"Tripulacion actualizada ({total_tripulacion} miembros): {tripulacion}")
+
+----------------------------------------------------------------------
+Misión 9: Sistema de Defensa Autónomo
+----------------------------------------------------------------------
+amenazas_detectadas = [
+    {"nombre": "AST-001", "distancia": 35, "velocidad": 120},
+    {"nombre": "AST-002", "distancia": 80, "velocidad": 45},
+    {"nombre": "AST-003", "distancia": 15, "velocidad": 200},
+    {"nombre": "AST-004", "distancia": 110, "velocidad": 30},
+]
+
+# OBJETIVO 1: Define la función analizar_amenaza
+def analizar_amenaza(nombre, distancia, velocidad):
+    if distancia < 50:
+        prioridad = "CRITICA"
+        maniobra = "GIRAR_IZQUIERDA"
+    elif distancia <= 100:
+        prioridad = "MEDIA"
+        maniobra = "REDUCIR_VELOCIDAD"
+    else:
+        prioridad = "BAJA"
+        maniobra = "MANTENER_CURSO"
+    return {
+        "nombre": nombre,
+        "distancia": distancia,
+        "prioridad": prioridad,
+        "maniobra": maniobra
+    }
+
+# OBJETIVOS 2 y 3: Procesá la lista con un bucle for
+reportes = []
+amenazas_criticas = 0
+
+for amenaza in amenazas_detectadas:
+    reporte = analizar_amenaza(amenaza["nombre"], amenaza["distancia"], amenaza["velocidad"])
+    reportes.append(reporte)
+    if reporte["prioridad"] == "CRITICA":
+        amenazas_criticas += 1
+
+# OBJETIVOS 4 y 5: Imprimí el reporte del SDA
+print("=== SISTEMA DE DEFENSA AUTONOMO — REPORTE ===")
+for reporte in reportes:
+    print(f'{reporte["nombre"]} | Dist: {reporte["distancia"]}m | {reporte["prioridad"]} | {reporte["maniobra"]}')
+print(f"\nTotal amenazas: {len(amenazas_detectadas)} | Criticas: {amenazas_criticas}")
